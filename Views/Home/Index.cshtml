@@ -1,0 +1,30 @@
+﻿@model List<Productos> 
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Favoritos!</h1>
+
+@if(Model == null)
+{
+    ViewBag.Error = "Aun no se cargaron productos";
+}
+<table class="table">
+    <tr>
+        <th>Nombre</th>
+        <th>Categoria</th>
+        <th>Precio</th>
+        <th>Marca</th>
+        <th>Favorito</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+       <tr>
+           <td>@item.Nombre</td>
+            <td>@item.Categoria?.Nombre</td>
+            <td>@item.Precio</td>
+            <td>@item.Marca</td>
+            <td>@item.favorito</td>
+       </tr> 
+    }
+</table>

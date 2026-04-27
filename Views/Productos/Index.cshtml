@@ -1,0 +1,39 @@
+﻿@model List<Productos>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Productos!</h1>
+<h6 class="text-center">Hay un total de @ViewBag.TotalProductos productos cargados y @ViewBag.TotalFav de ellos son favoritos!</h6>
+
+<table class="table">
+    <tr>
+        <th>Nombre</th>
+        <th>Categoria</th>
+        <th>Precio</th>
+        <th>Marca</th>
+        <th>Favorito</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>@item.Categoria?.Nombre</td>
+            <td>@item.Precio</td>
+            <td>@item.Marca</td>
+            <td>@item.favorito</td>
+            <td><a asp-action="EditarProducto" asp-route-id="@item.Id" style="text-decoration: none" class="btn btn-outline-info">Editar</a></td>
+            <td>
+                <form asp-action="BorrarProducto" asp-route-id="@item.Id">
+                    <button type="submit" onclick="return confirm('Seguro de eliminar el producto?')" class="btn btn-outline-danger">Eliminar Producto</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+
+<br />
+
+<a asp-action="CrearProducto" asp-controller="Productos" class="btn btn-outline-success">Agregar Producto</a>
+
+
